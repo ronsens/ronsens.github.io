@@ -8,7 +8,7 @@ Zwischen den Jahren, Zeit der guten Vorsätze: Während andere sich dahineinträ
 
 Die Gründe sind gut und vielfältig: Es war eins meiner liebsten Hobbys, es ist herrlich anachronistisch (oder auch nicht mehr, siehe gleich), es ist nicht Nurkonsumieren, das einen eh schon von selbst ermüdet. Vielleicht bringt es sogar auch etwas Selbstwirksamkeit: aktiv/selber kuratieren, filtern und darlegen, so eine Art Trotzdem (gegen den ganzen Scheiß, was auch immer der ist).
 
-Und ich merke grad: Anscheinend wird’s auch wieder im Kleinen a thing (eine [Blogrenaissance](https://wirres.net/articles/30-12-2026) gar), schwimm ich halt doch wieder voll im Trend. Passt mir oder wie es malorama vor grauen Zeiten mit abgewandeltem Warholzitat mal prophezeite: _In the future everybody will be world famous for fifteen people._ Wär auch nicht verkehrt, wärens nicht die Verkehrten.
+Und ich merke grad: Anscheinend wird’s auch wieder a thing (eine [Blogrenaissance](https://wirres.net/articles/30-12-2026) gar), schwimm ich halt doch wieder voll im Trend. Passt mir oder wie es malorama vor grauen Zeiten mit abgewandeltem Warholzitat mal prophezeite: _In the future everybody will be world famous for fifteen people._ Wär auch nicht verkehrt, wärens nicht die Verkehrten.
 
 Auf die Schnelle (wir werden leider nochmal über KI reden müssen, nicht jetzt und ich hoffe, auch nicht zu häufig) hab ich das hier mal hochgezogen. Ob es hält, wird sich zeigen. Muss ja aber auch auch nicht 50 EUR den Monat zahlen für die nächsten 24 Monate lang (also wie beim Gym siehe oben)
 
