@@ -1,0 +1,20 @@
+{{- /* wie im Theme, dazu das Datum als Tooltip */ -}}
+{{- $pages := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate.Reverse }}   {{- /* Datum vor "weight": Neues bleibt vorn, die Kanonseiten ohne Datum folgen */}}
+{{- if and (gt (len $pages) 1) (in $pages . ) }}
+<nav class="paginav">
+  {{- with $pages.Next . }}
+  <a class="prev" href="{{ .Permalink }}"{{ if not .Date.IsZero }} title="{{ .Date.Format site.Params.DateFormat }}"{{ end }}>
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <br>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- with $pages.Prev . }}
+  <a class="next" href="{{ .Permalink }}"{{ if not .Date.IsZero }} title="{{ .Date.Format site.Params.DateFormat }}"{{ end }}>
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <br>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

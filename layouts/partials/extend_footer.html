@@ -1,0 +1,65 @@
+{{/* Blogroll: breit am rechten Rand, schmal unter dem Inhalt (extended.css) */}}
+<aside class="blogroll-rand" aria-labelledby="blogroll-rand-titel">
+    <h2 id="blogroll-rand-titel">Blogroll</h2>
+    {{- $blogs := partialCached "blogroll-daten.html" . }}
+    <ul>
+        {{- range first 15 $blogs }}{{ template "blogroll-eintrag" . }}{{ end }}
+    </ul>
+    {{- with after 15 $blogs }}
+    <details>
+        <summary>mehr</summary>
+        <ul>
+            {{- range . }}{{ template "blogroll-eintrag" . }}{{ end }}
+        </ul>
+    </details>
+    {{- end }}
+</aside>
+<script>
+// Zwei-Klick-Player (shortcodes/youtube.html): erst der Klick lädt das Video
+document.addEventListener("click", function (e) {
+    var knopf = e.target.closest("button[data-video]");
+    if (!knopf) return;
+    var player = document.createElement("iframe");
+    player.src = "https://www.youtube-nocookie.com/embed/" + knopf.dataset.video + "?autoplay=1";
+    player.title = knopf.title;
+    player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    player.referrerPolicy = "strict-origin-when-cross-origin";   // ohne Referrer verweigert YouTube (Fehler 153)
+    knopf.replaceWith(player);
+    player.focus();
+});
+
+// Suchbegriff im Treffer markieren. Er reist hinter "#" mit, das erreicht den Server nie.
+["click", "auxclick"].forEach(function (art) {
+    document.addEventListener(art, function (e) {
+        var treffer = e.target.closest("#searchResults a");
+        if (treffer) treffer.hash = new URLSearchParams({ suche: searchInput.value.trim() });
+    }, true);
+});
+(function () {
+    var woerter = (new URLSearchParams(location.hash.slice(1)).get("suche") || "")
+        .split(/\s+/).filter(function (w) { return w.length > 1; })   // einzelne Buchstaben färbten alles
+        .sort(function (a, b) { return b.length - a.length; })        // längstes zuerst, sonst gewinnt ein Teilwort
+        .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    if (!woerter.length) return;
+    var muster = new RegExp("(" + woerter.join("|") + ")", "gi");
+    document.querySelectorAll(".post-title, .post-content").forEach(function (teil) {
+        var lauf = document.createTreeWalker(teil, NodeFilter.SHOW_TEXT), texte = [];
+        while (lauf.nextNode()) texte.push(lauf.currentNode);   // erst sammeln, dann umbauen
+        texte.forEach(function (text) {
+            var stuecke = text.data.split(muster);              // ungerade Stellen sind Fundstellen
+            if (stuecke.length < 2) return;
+            text.replaceWith(...stuecke.map(function (s, i) {
+                if (!(i % 2)) return s;
+                var marke = document.createElement("mark");
+                marke.textContent = s;
+                return marke;
+            }));
+        });
+    });
+    var erste = document.querySelector("mark");
+    if (erste) erste.scrollIntoView({ block: "center" });   // mittig, der haftende Kopf verdeckt sie so nicht
+})();
+</script>
+{{- define "blogroll-eintrag" }}
+        <li><a href="{{ .link }}"{{ with .title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener noreferrer">{{ .name }}</a></li>
+{{- end }}

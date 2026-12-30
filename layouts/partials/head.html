@@ -1,0 +1,31 @@
+{{- /* ersetzt die Vorlage des Themes: nur, was dieses Blog braucht */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Mastodon nennt unter geteilten Links dieses Konto */ -}}
+<meta name="fediverse:creator" content="@ronsens@fnordon.de">
+{{- /* gewollt nicht auffindbar, Leser kommen über Mastodon, Bluesky und Links */}}
+<meta name="robots" content="noindex, nofollow">
+<title>{{ if eq .Kind "404" }}Seite nicht gefunden | {{ else if not .IsHome }}{{ with .Title }}{{ . }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- with or .Description (cond .IsPage .Summary "") }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ site.Params.assets.favicon | absURL }}">
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ .Name }}">
+{{- end }}
+
+{{- $css := resources.Get "css/extended/extended.css" | resources.Minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- if eq .Layout "search" }}
+{{- $suche := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) | resources.Minify }}
+{{- $js := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/license.js") $suche | resources.Concat "assets/js/search.js" | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+
+{{- if hugo.IsProduction }}
+{{- partial "templates/opengraph.html" . }}
+{{- partial "templates/twitter_cards.html" . }}
+{{- partial "templates/schema_json.html" . }}
+{{- end }}

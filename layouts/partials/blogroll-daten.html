@@ -1,0 +1,62 @@
+{{/* Feeds holt Hugo beim Build, der Browser fragt keine Dritten an.
+     Aktualität = letzter Build (Zwischenspeicher: caches.getresource in config.yml). */}}
+{{ $blogs := slice }}
+{{ range hugo.Data.blogroll }}
+    {{ $link := .url }}
+    {{ $date := 0 }}
+    {{ $title := "" }}
+
+    {{ $rss := .rss }}
+    {{ with try (resources.GetRemote $rss) }}
+        {{ if .Err }}
+            {{ warnf "Blogroll: %s" .Err }}
+        {{ else if .Value }}
+            {{/* Hugo liest nur UTF-8: Latin-1-Feeds (blogger.de) umschreiben */}}
+            {{ $xml := .Value.Content }}
+            {{ if findRE `(?i)encoding="iso-8859-1"` $xml 1 }}
+                {{ $xml = replaceRE `(?i)encoding="iso-8859-1"` `encoding="utf-8"` $xml }}
+                {{ range slice (slice "\xe4" "ä") (slice "\xf6" "ö") (slice "\xfc" "ü") (slice "\xc4" "Ä") (slice "\xd6" "Ö") (slice "\xdc" "Ü") (slice "\xdf" "ß") (slice "\xe9" "é") }}
+                    {{ $xml = strings.Replace $xml (index . 0) (index . 1) }}
+                {{ end }}
+                {{/* übrige Sonderzeichen, sonst scheitert das Lesen */}}
+                {{ $xml = replaceRE `[\x{FFFD}]` "?" $xml }}
+            {{ end }}
+            {{ $feed := dict }}
+            {{ with try (transform.Unmarshal $xml) }}
+                {{ if .Err }}{{ warnf "Blogroll: %s nicht lesbar: %s" $rss .Err }}{{ else }}{{ $feed = .Value }}{{ end }}
+            {{ end }}
+            {{/* RSS: channel.item, RSS 1.0: item, Atom: entry; ein einzelner Eintrag kommt nicht als Liste */}}
+            {{ $entries := or (and $feed.channel $feed.channel.item) $feed.item $feed.entry }}
+            {{ with $entries }}
+                {{ $first := . }}
+                {{ if reflect.IsSlice . }}{{ $first = index . 0 }}{{ end }}
+                {{/* Atom-Titel mit type-Attribut kommt als Map; htmlUnescape für Zeichen wie &#8217; */}}
+                {{ with $first.title }}
+                    {{ $text := . }}
+                    {{ if reflect.IsMap . }}{{ $text = index . "#text" }}{{ end }}
+                    {{ $title = strings.TrimSpace ($text | htmlUnescape) }}
+                {{ end }}
+                {{ with or $first.pubDate $first.date $first.updated $first.published }}
+                    {{ $date = (time.AsTime .).Unix }}
+                {{ end }}
+                {{/* Atom hat oft mehrere Links, gesucht ist der zur Seite (rel="alternate" oder ohne rel) */}}
+                {{ with $first.link }}
+                    {{ if reflect.IsMap . }}
+                        {{ $link = index . "-href" }}
+                    {{ else if reflect.IsSlice . }}
+                        {{ range . }}
+                            {{ if eq (or (index . "-rel") "alternate") "alternate" }}{{ $link = index . "-href" }}{{ end }}
+                        {{ end }}
+                    {{ else }}
+                        {{ $link = . }}
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+        {{ else }}
+            {{ warnf "Blogroll: Feed nicht gefunden: %s" $rss }}
+        {{ end }}
+    {{ end }}
+
+    {{ $blogs = $blogs | append (dict "name" .name "link" $link "date" $date "title" $title) }}
+{{ end }}
+{{ return (sort $blogs "date" "desc") }}

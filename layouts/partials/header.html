@@ -1,0 +1,21 @@
+<header>
+    <nav class="nav">
+        <div class="logo">
+            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
+                <img src="{{ strings.TrimPrefix "/" site.Params.label.icon | relURL }}" alt="" height="{{ site.Params.label.iconHeight }}">
+                {{- site.Title -}}
+            </a>
+        </div>
+        <ul id="menu">
+            {{- range site.Menus.main }}
+            {{- $hier := eq (.URL | absLangURL) $.Permalink }}
+            <li>
+                <a href="{{ .URL | absLangURL }}"{{ if $hier }} class="active" aria-current="page"{{ end }}
+                    {{- if eq .Identifier "suche" }} accesskey="/" title="{{ .Title }} (Alt + /)"{{ else }} title="{{ .Title }}"{{ end }} aria-label="{{ .Title }}">
+                    {{- partial (printf "icons/%s.svg" .Params.icon) . -}}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </nav>
+</header>

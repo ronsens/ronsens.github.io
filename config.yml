@@ -1,0 +1,72 @@
+baseURL: https://ronsens.net/
+locale: de-de
+disableKinds: [taxonomy, term, sitemap]   # keine leeren Schlagwort-Seiten, keine Sitemap für Suchmaschinen
+defaultContentLanguage: 'de'
+title: ronsens
+theme: [PaperMod]
+
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+mainsections: ["posts", "pages"]
+
+minify:
+  disableXML: false
+  minifyOutput: true
+
+# Blogroll: geholte Feeds nach 30 Minuten neu laden (Standard: nie)
+caches:
+  getresource:
+    maxAge: 30m
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  # Zeile "Anderswo" unter den Beiträgen
+  comments: true
+  anderswo:
+    - name: Mastodon
+      icon: mastodon
+      url: https://fnordon.de/@ronsens
+    - name: Bluesky
+      icon: bluesky
+      url: https://bsky.app/profile/ronsens.bsky.social
+    - name: YouTube
+      icon: youtube
+      url: https://www.youtube.com/channel/UC0rjIjQFiR6tILAWtrlGEcA
+  hideMeta: true             # kein Datum unter der Überschrift
+  ShowFullTextinRSS: true
+  ShowPostNavLinks: true
+  DateFormat: 02.01.2006
+
+  label:
+    icon: /ronsens.png
+    iconHeight: 20
+
+  assets:
+    favicon: "/favicon.ico"
+
+menu:
+  main:
+  - identifier: suche
+    name: ''
+    params:
+      icon: suche
+    title: Suche
+    url: suche/
+    weight: 3
+  - identifier: kontakt
+    name: ''
+    params:
+      icon: mail
+    title: Kontakt / Impressum / Datenschutz
+    url: kontakt/
+    weight: 4

@@ -1,0 +1,10 @@
+{{- /* Zwei-Klick-Player, ersetzt den gleichnamigen Shortcode von Hugo: Aufruf {{< youtube ID "Titel" >}}.
+       Vor dem Klick lädt nichts von YouTube, das Abspielen übernimmt extend_footer.html. */ -}}
+{{- $id := .Get 0 }}
+{{- if not (findRE `^[\w-]{11}$` $id) }}{{ errorf "youtube: %q ist keine Video-ID (11 Zeichen), %s" $id .Position }}{{ end }}
+{{- $titel := .Get 1 | default "YouTube-Video" }}
+<figure class="video">
+    <button type="button" data-video="{{ $id }}" title="{{ $titel }}">▶ {{ $titel }} abspielen</button>
+    <figcaption>Beim Abspielen gehen Daten an Google (<a href="{{ "kontakt/#datenschutz" | relURL }}">Datenschutz</a>).
+        Oder <a href="https://www.youtube.com/watch?v={{ $id }}" rel="noopener noreferrer">auf YouTube ansehen</a>.</figcaption>
+</figure>

@@ -1,0 +1,8 @@
+{{- /* Zeilen aus assets/anschrift.txt (nicht im Repository). Ohne Anschrift scheitert der Build. */ -}}
+{{- $text := "" }}
+{{- with resources.Get "anschrift.txt" }}{{ $text = trim .Content " \r\n" }}{{ end }}
+{{- if not $text }}{{ errorf "Impressum: assets/anschrift.txt fehlt oder ist leer (auf GitHub: Secret ANSCHRIFT anlegen)" }}{{ end }}
+{{- range split $text "\n" }}
+{{ . }}<br>
+{{- end }}
+

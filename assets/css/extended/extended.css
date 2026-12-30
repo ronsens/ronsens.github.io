@@ -1,0 +1,192 @@
+/* Schrift, Größen und Abstände gibt der Browser vor.
+   Hier stehen Farben, der Aufbau und eine etwas größere Schrift, Spaltenbreite und Überschriften, alles relativ zur Schriftgröße. */
+:root {
+    color-scheme: light dark;
+    /* Eigene Farben, abweichend von Adapta (WCAG-Kontraste) */
+    --grund: light-dark(#ffffff, #121212);
+    --text: light-dark(#172024, #e1e7ea);   /* 3:1 zu den Links, die so ohne Unterstrich auskommen (WCAG 1.4.1) */
+    --link: light-dark(#3a7575, #448888);
+    --linie: color-mix(in srgb, GrayText 20%, transparent);   /* alle Trennlinien */
+    background: var(--grund);
+    color: var(--text);
+}
+
+/* ---- Seite ---- */
+body {
+    max-width: 30em;
+    margin: 0 auto;
+    padding: 0 1em 2em;
+    font-size: 1.125em;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+.post-content p { hyphens: auto; }
+
+.main { margin-top: 2em; }   /* Luft zwischen Kopf und Titel, wie zwischen den Abschnitten */
+
+/* ---- Überschriften ---- */
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 1.6em; }
+.post-title { margin-bottom: 0.3em; }
+.post-title a:any-link { color: var(--text); }
+/* statt Unterstreichung erscheint beim Überfahren ein "#": das ist der Permalink */
+.post-title a:any-link:hover, .post-title a:any-link:focus-visible { text-decoration: none; }
+.post-title a::after { content: "#" / ""; margin-left: 0.3em; color: var(--link); visibility: hidden; }
+.post-title a:hover::after, .post-title a:focus-visible::after { visibility: visible; }
+.post-content h2 { font-size: 1.3em; }
+.post-content h3 { font-size: 1.15em; }
+
+/* ---- Lesesatz: Abstand zwischen Absätzen, Flattersatz ---- */
+.post-content h2, .post-content h3 { margin: 2em 0 0.5em; }
+.post-content :is(p, ul, ol) { margin-block: 1.1em; }
+.post-content :is(h2, h3) + * { margin-top: 0; }   /* Überschrift bleibt nah an ihrem Text */
+.post-content li + li { margin-top: 0.35em; }
+.post-content :is(ul, ol:not(:has(> .kanon))) { padding-left: 1.3em; }
+.post-content blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 0.2em solid var(--linie); }
+
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; }
+svg { width: auto; height: 0.67em; vertical-align: middle; }   /* Symbole so hoch wie Großbuchstaben */
+#menu svg { height: 1em; }
+.icon { width: auto; }
+
+/* ---- Links ---- */
+a { text-decoration: none; text-underline-offset: 0.2em; }
+a:any-link { color: var(--link); }   /* Besuchtes sieht gleich aus */
+/* Überfahren: Textfarbe und Unterstreichung */
+a:any-link:hover, a:any-link:focus-visible {
+    color: var(--text) !important;
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em !important;
+}
+
+/* ---- Kopf: Logo und Menü brechen bei wenig Platz um ---- */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1em;
+    background: var(--grund);
+}
+body > header { position: sticky; top: 0; z-index: 1; }   /* am header, .nav allein hätte darin keinen Weg zum Haften */
+html { scroll-padding-top: 3em; }   /* Fokus nicht unter der Leiste verstecken */
+.logo a { display: flex; align-items: center; gap: 0.55em; -webkit-text-stroke: 0.025em; letter-spacing: 0.025em; }   /* halbfett: Times kennt nur normal und fett, darum eine dünne Kontur */
+.logo img { height: 1.2em; width: auto; position: relative; top: 0.045em; }   /* mittig zu den Kleinbuchstaben */
+@media (prefers-color-scheme: dark) {
+    .logo img { filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff); }   /* Bild ist nur zu 26 % deckend, die Schatten ohne Versatz verstärken es */
+}
+#menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 -0.5em;
+    padding: 0;
+    list-style: none;
+}
+#menu a { display: block; padding: 0.5em; }
+#menu a.active { text-decoration: underline; }
+
+/* ---- Blogroll: unter dem Inhalt, am Rand erst wenn neben der Spalte Platz ist ---- */
+.blogroll-rand { margin-top: 3em; border-top: thin solid var(--linie); }
+.blogroll-rand h2 { font-size: 1em; margin: 1em 0 0.5em; }
+.blogroll-rand ul { list-style: none; margin: 0; padding: 0; font-size: 0.8em; }
+.blogroll-rand summary { color: color-mix(in srgb, var(--text) 55%, var(--grund)); cursor: pointer; font-size: 0.8em; padding-block: 0.25rem; }
+/* umbrochene Namen eng, Einträge durch Linien getrennt, Abstand der Klickziele mind. 24 px (WCAG) */
+.blogroll-rand li { line-height: 1.3; padding-block: 0.25rem; border-bottom: thin solid var(--linie); }
+@media (min-width: 66em) {
+    /* Spalte (30em), Abstand (3em) und Leiste (9em) zusammen mittig: um Abstand plus Leiste halbiert nach links */
+    body { position: relative; left: -6em; }
+    /* steht fest neben der Spalte und rollt für sich, wenn das Fenster zu niedrig ist
+       top: Mitte von „Blogroll“ = Mitte der Beitragsüberschrift */
+    .blogroll-rand { position: fixed; top: 4.9em; bottom: 0; left: calc(50% + 12em); width: 9em; overflow-y: auto; margin: 0; border: 0; }
+    /* schmaler Rollbalken, erst beim Darüberfahren oder Durchtabben sichtbar */
+    .blogroll-rand { scrollbar-width: thin; scrollbar-color: transparent transparent; padding-right: 0.5em; }
+    .blogroll-rand:hover, .blogroll-rand:focus-within { scrollbar-color: color-mix(in srgb, GrayText 40%, transparent) transparent; }
+    .blogroll-rand h2 { margin-top: 0; }
+}
+
+/* ---- Kanon-Listen: Jahresspalte statt laufender Nummer ---- */
+ol:has(> li.kanon) { list-style: none; padding-left: 0; }
+li.kanon {
+    display: grid;
+    grid-template-columns: 3.5em 1fr;
+    align-items: baseline;
+    padding-block: 0.3em;
+    border-bottom: thin solid var(--linie);
+}
+.jahr { font-variant-numeric: tabular-nums; font-size: small; opacity: 0.75; }
+ol:has(> li.kanon) > li:empty { display: none; }
+
+/* ---- Tabellen ---- */
+table { width: 100%; border-collapse: collapse; }
+th, td {
+    padding: 0.3em 0.5em;
+    text-align: left;
+    vertical-align: baseline;
+    border-bottom: thin solid var(--linie);
+}
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+/* Radio: Stream-Angabe als schmale Nebenspalte */
+td + td, th + th { text-align: right; white-space: nowrap; }
+
+/* Sendername in eigener Zeile, die Pillen darunter */
+td:has(.tag) > a { display: block; width: fit-content; }
+
+/* Tags wie in Obsidian; Textfarbe, damit sie nicht wie Links aussehen */
+.tag {
+    display: inline-block;
+    padding: 0 0.6em;
+    border-radius: 1em;
+    font-size: small;
+    background: color-mix(in srgb, var(--link) 18%, transparent);
+}
+
+/* ---- Videos: Knopf in Videogröße, nach dem Klick an derselben Stelle der Player ---- */
+.video { margin: 1.5em 0; }
+.video button, .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: thin solid var(--linie); }
+.video button { font: inherit; color: var(--link); background: color-mix(in srgb, var(--link) 10%, transparent); cursor: pointer; }
+.video figcaption { font-size: small; margin-top: 0.3em; }
+
+/* ---- unter dem Beitrag ---- */
+/* Symbole als Ziel mindestens 24 px */
+.anderswo a { display: inline-block; padding: 0.25em 0.4em; }
+.anderswo svg { vertical-align: baseline; }
+.paginav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin-block: 3em 2em;
+    padding-top: 1em;
+    border-top: thin solid var(--linie);
+    font-size: 0.8em;   /* Nebennavigation wie die Blogroll */
+}
+.paginav .next { margin-left: auto; text-align: right; }
+
+/* ---- Suche: das Theme legt leere Links über den Eintrag ---- */
+#searchResults li { position: relative; }
+.entry-link, #searchResults a { position: absolute; inset: 0; }
+.entry-link:focus-visible, #searchResults a:focus-visible { outline: medium solid var(--link); }
+#searchResults li.focus { outline: medium solid var(--link); }
+#searchResults { list-style: none; padding: 0; }
+#searchInput { width: 100%; box-sizing: border-box; font: inherit; padding: 0.3em; }
+/* der Link liegt unsichtbar darüber, die Titel zeigen ihn an */
+#searchResults .entry-header { color: var(--link); font-weight: normal; }
+#searchResults li:hover .entry-header {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+/* Impressum ohne sichtbare Überschrift; für Vorlesesoftware bleibt sie erhalten */
+.post-single:has(.contact-info) .post-header {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.contact-info { font-style: normal; margin-top: 2em; }
+
+/* Suchbegriff im Treffer: zitronengelb und fett, dunkle Schrift auch im Dunkelmodus */
+mark { background: #fff44f; color: #172024; font-weight: bold; }

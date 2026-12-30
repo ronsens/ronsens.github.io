@@ -1,0 +1,31 @@
+{{- define "main" }}
+
+{{- if not .IsHome }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+{{- end }}
+
+{{- with .Content }}
+<div class="post-content">{{ partial "anchored_headings.html" . }}</div>
+{{- end }}
+
+{{- if .IsHome }}
+{{- /* Startseite: nur der neueste Beitrag, vollständig */ -}}
+{{- range first 1 (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate.Reverse }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title"><a href="{{ .Permalink }}" title="{{ .Date.Format site.Params.DateFormat }}">{{ .Title }}</a></h1>
+  </header>
+  <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
+  <footer class="post-footer">{{ partial "post_nav_links.html" . }}</footer>
+  {{- partial "anderswo.html" . }}
+</article>
+{{- end }}
+{{- else }}
+<ul>
+  {{- range .Pages.ByDate.Reverse }}
+  <li><a href="{{ .Permalink }}">{{ .Title }}</a>{{ if not .Date.IsZero }} ({{ .Date.Format site.Params.DateFormat }}){{ end }}</li>
+  {{- end }}
+</ul>
+{{- end }}
+
+{{- end }}
