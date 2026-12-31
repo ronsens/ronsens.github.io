@@ -30,7 +30,7 @@ h1 { font-size: 1.6em; }
 .post-title { margin-bottom: 0.3em; }
 .post-title a:any-link { color: var(--text); }
 /* statt Unterstreichung erscheint beim Überfahren ein "#": das ist der Permalink */
-.post-title a:any-link:hover, .post-title a:any-link:focus-visible { border-color: transparent; }
+.post-title a:any-link:hover, .post-title a:any-link:focus-visible { text-decoration: none; }
 .post-title a::after { content: "#" / ""; margin-left: 0.3em; color: var(--link); visibility: hidden; }
 .post-title a:hover::after, .post-title a:focus-visible::after { visibility: visible; }
 .post-content h2 { font-size: 1.3em; }
@@ -51,12 +51,12 @@ svg { width: auto; height: 0.67em; vertical-align: middle; }   /* Symbole so hoc
 .icon { width: auto; }
 
 /* ---- Links ---- */
-a { text-decoration: none; text-underline-offset: 0.2em; border-bottom: 1px dashed transparent; }   /* Platz reserviert, nichts springt */
+a { text-decoration: none; text-underline-offset: 0.2em; }
 a:any-link { color: var(--link); }   /* Besuchtes sieht gleich aus */
-/* Überfahren: Textfarbe und Linie darunter */
+/* Überfahren: Textfarbe und gestrichelte Unterstreichung (kein Rahmen: der bliebe im Kontrastmodus immer sichtbar) */
 a:any-link:hover, a:any-link:focus-visible {
     color: var(--text) !important;
-    border-color: var(--text);
+    text-decoration: underline dashed 1px;
 }
 
 /* ---- Kopf: Logo und Menü brechen bei wenig Platz um ---- */
@@ -172,10 +172,10 @@ td:has(.tag) > a { display: block; width: fit-content; }
 #searchResults { list-style: none; padding: 0; }
 #searchInput { width: 100%; box-sizing: border-box; font: inherit; padding: 0.3em; }
 /* der Link liegt unsichtbar darüber, die Titel zeigen ihn an */
-#searchResults .entry-header { color: var(--link); font-weight: normal; border-bottom: 1px dashed transparent; }
+#searchResults .entry-header { color: var(--link); font-weight: normal; }
 #searchResults li:hover .entry-header {
     color: var(--text);
-    border-color: var(--text);
+    text-decoration: underline dashed 1px;
 }
 
 /* Impressum ohne sichtbare Überschrift; für Vorlesesoftware bleibt sie erhalten */
