@@ -70,7 +70,8 @@ a:any-link:hover, a:any-link:focus-visible {
 }
 body > header { position: sticky; top: 0; z-index: 1; }   /* am header, .nav allein hätte darin keinen Weg zum Haften */
 html { scroll-padding-top: 3em; }   /* Fokus nicht unter der Leiste verstecken */
-.logo a { display: flex; align-items: center; gap: 0.55em; -webkit-text-stroke: 0.025em; letter-spacing: 0.025em; }   /* halbfett: Times kennt nur normal und fett, darum eine dünne Kontur */
+.logo { display: flex; align-items: center; gap: 0.55em; }
+.logo a { -webkit-text-stroke: 0.025em; letter-spacing: 0.025em; }   /* halbfett: Times kennt nur normal und fett, darum eine dünne Kontur */
 .logo img { height: 1.2em; width: auto; position: relative; top: 0.045em; }   /* mittig zu den Kleinbuchstaben */
 @media (prefers-color-scheme: dark) {
     .logo img { filter: brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff); }   /* Bild ist nur zu 26 % deckend, die Schatten ohne Versatz verstärken es */
