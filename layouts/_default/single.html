@@ -1,0 +1,25 @@
+{{- /* wie im Theme, auf das Genutzte gekürzt; datierte Beiträge: Titel verlinkt sich selbst, Datum im Tooltip (wie auf der Startseite) */ -}}
+{{- define "main" }}
+
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">
+      {{- if .Date.IsZero }}{{ .Title }}{{ else }}<a href="{{ .Permalink }}" title="{{ .Date.Format site.Params.DateFormat }}">{{ .Title }}</a>{{ end -}}
+    </h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
+  {{- end }}
+
+  <footer class="post-footer">
+    {{- if (.Param "ShowPostNavLinks") }}{{ partial "post_nav_links.html" . }}{{ end }}
+  </footer>
+
+  {{- if (.Param "comments") }}{{ partial "comments.html" . }}{{ end }}
+</article>
+
+{{- end }}

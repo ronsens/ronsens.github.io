@@ -1,14 +1,14 @@
-{{- /* wie im Theme, aber nur Pfeil und Titel, die Richtung steht im Tooltip */ -}}
+{{- /* wie im Theme, aber nur Pfeil und Titel, im Tooltip das Datum des Ziels (die Kanonseiten haben keins) */ -}}
 {{- $pages := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate.Reverse }}   {{- /* Datum vor "weight": Neues bleibt vorn, die Kanonseiten ohne Datum folgen */}}
 {{- if and (gt (len $pages) 1) (in $pages . ) }}
 <nav class="paginav">
   {{- with $pages.Next . }}
-  <a class="prev" href="{{ .Permalink }}" title="{{ i18n "prev_page" }}">
+  <a class="prev" href="{{ .Permalink }}"{{ if not .Date.IsZero }} title="{{ .Date.Format site.Params.DateFormat }}"{{ end }}>
     ← <span>{{- .Name -}}</span>
   </a>
   {{- end }}
   {{- with $pages.Prev . }}
-  <a class="next" href="{{ .Permalink }}" title="{{ i18n "next_page" }}">
+  <a class="next" href="{{ .Permalink }}"{{ if not .Date.IsZero }} title="{{ .Date.Format site.Params.DateFormat }}"{{ end }}>
     <span>{{- .Name -}}</span> →
   </a>
   {{- end }}
