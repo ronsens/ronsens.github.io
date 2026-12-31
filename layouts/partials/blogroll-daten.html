@@ -45,7 +45,9 @@
                         {{ $link = index . "-href" }}
                     {{ else if reflect.IsSlice . }}
                         {{ range . }}
-                            {{ if eq (or (index . "-rel") "alternate") "alternate" }}{{ $link = index . "-href" }}{{ end }}
+                            {{/* reiner Text = <link> aus RSS, daneben steht dann ein atom:link als Map */}}
+                            {{ if not (reflect.IsMap .) }}{{ $link = . }}
+                            {{ else if eq (or (index . "-rel") "alternate") "alternate" }}{{ $link = index . "-href" }}{{ end }}
                         {{ end }}
                     {{ else }}
                         {{ $link = . }}

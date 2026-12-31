@@ -27,8 +27,8 @@
     },
     {
         "name": "Draußen nur Kännchen!",
-        "url": "https://draussennurkaennchen.blogspot.com/",
-        "rss": "https://draussennurkaennchen.blogspot.com/feeds/posts/default?alt=rss"
+        "url": "https://blog.vanessagiese.de/",
+        "rss": "https://blog.vanessagiese.de/feed/"
     },
     {
         "name": "engl",
@@ -124,5 +124,35 @@
         "name": "jensscholz.com",
         "url": "https://jensscholz.com/",
         "rss": "https://jensscholz.com/feed/"
+    },
+    {
+        "name": "franziskript.de",
+        "url": "https://blog.franziskript.de/",
+        "rss": "https://blog.franziskript.de/feed/"
+    },
+    {
+        "name": "Couchblog",
+        "url": "https://couchblog.de/",
+        "rss": "https://couchblog.de/feed/"
+    },
+    {
+        "name": "Blog von Johannes Mirus",
+        "url": "https://1ppm.de/",
+        "rss": "https://1ppm.de/feed/"
+    },
+    {
+        "name": "getidan",
+        "url": "https://www.getidan.de/",
+        "rss": "https://www.getidan.de/feed"
+    },
+    {
+        "name": "is a blog",
+        "url": "https://isabelbogdan.de/",
+        "rss": "https://isabelbogdan.de/feed/"
+    },
+    {
+        "name": "Vigilien",
+        "url": "https://www.struppig.de/vigilien/",
+        "rss": "https://www.struppig.de/vigilien/?feed=rss2"
     }
 ]
