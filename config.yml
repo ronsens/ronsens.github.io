@@ -1,6 +1,6 @@
 baseURL: https://ronsens.net/
 timeZone: Europe/Berlin   # Daten ohne Uhrzeit gelten ab Mitternacht deutscher Zeit, nicht UTC
-locale: de-de
+locale: de-DE
 disableKinds: [taxonomy, term, sitemap]   # keine leeren Schlagwort-Seiten, keine Sitemap für Suchmaschinen
 defaultContentLanguage: 'de'
 title: ronsens

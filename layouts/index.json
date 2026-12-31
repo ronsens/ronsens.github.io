@@ -1,0 +1,8 @@
+{{- /* Suchindex wie im Theme, ohne "summary": der Text steht schon in "content" */ -}}
+{{- $index := slice -}}
+{{- range where site.RegularPages "Layout" "not in" (slice "archives" "search") -}}
+    {{- if not .Params.searchHidden -}}
+        {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink) -}}
+    {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

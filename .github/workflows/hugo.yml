@@ -1,4 +1,4 @@
-# Baut und veröffentlicht das Blog bei jedem Push und alle 30 Minuten,
+# Baut und veröffentlicht das Blog bei jedem Push und stündlich,
 # damit die Blogroll (Feeds werden beim Build geholt) aktuell bleibt.
 name: Blog bauen
 
@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0,30 * * * *"
+    # nicht zur vollen Stunde, da verzögert GitHub Zeitpläne am ehesten
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
