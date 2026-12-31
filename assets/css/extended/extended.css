@@ -51,7 +51,7 @@ svg { width: auto; height: 0.67em; vertical-align: middle; }   /* Symbole so hoc
 .icon { width: auto; }
 
 /* ---- Links ---- */
-a { text-decoration: none; text-underline-offset: 0.2em; border-bottom: 1px solid transparent; }   /* Platz reserviert, nichts springt */
+a { text-decoration: none; text-underline-offset: 0.2em; border-bottom: 1px dashed transparent; }   /* Platz reserviert, nichts springt */
 a:any-link { color: var(--link); }   /* Besuchtes sieht gleich aus */
 /* Überfahren: Textfarbe und Linie darunter */
 a:any-link:hover, a:any-link:focus-visible {
@@ -171,7 +171,7 @@ td:has(.tag) > a { display: block; width: fit-content; }
 #searchResults { list-style: none; padding: 0; }
 #searchInput { width: 100%; box-sizing: border-box; font: inherit; padding: 0.3em; }
 /* der Link liegt unsichtbar darüber, die Titel zeigen ihn an */
-#searchResults .entry-header { color: var(--link); font-weight: normal; border-bottom: 1px solid transparent; }
+#searchResults .entry-header { color: var(--link); font-weight: normal; border-bottom: 1px dashed transparent; }
 #searchResults li:hover .entry-header {
     color: var(--text);
     border-color: var(--text);
