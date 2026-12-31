@@ -53,10 +53,10 @@ svg { width: auto; height: 0.67em; vertical-align: middle; }   /* Symbole so hoc
 /* ---- Links ---- */
 a { text-decoration: none; text-underline-offset: 0.2em; }
 a:any-link { color: var(--link); }   /* Besuchtes sieht gleich aus */
-/* Überfahren: Textfarbe und gestrichelte Unterstreichung (kein Rahmen: der bliebe im Kontrastmodus immer sichtbar) */
+/* Überfahren: Textfarbe und Unterstreichung */
 a:any-link:hover, a:any-link:focus-visible {
     color: var(--text) !important;
-    text-decoration: underline dashed 1px;
+    text-decoration: underline;
 }
 
 /* ---- Kopf: Logo und Menü brechen bei wenig Platz um ---- */
@@ -175,7 +175,7 @@ td:has(.tag) > a { display: block; width: fit-content; }
 #searchResults .entry-header { color: var(--link); font-weight: normal; }
 #searchResults li:hover .entry-header {
     color: var(--text);
-    text-decoration: underline dashed 1px;
+    text-decoration: underline;
 }
 
 /* Impressum ohne sichtbare Überschrift; für Vorlesesoftware bleibt sie erhalten */
