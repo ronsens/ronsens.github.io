@@ -57,6 +57,7 @@ a:any-link { color: var(--link); }   /* Besuchtes sieht gleich aus */
 a:any-link:hover, a:any-link:focus-visible {
     color: var(--text) !important;
     text-decoration: underline;
+    text-decoration-thickness: 0.12em !important;
 }
 
 /* ---- Kopf: Logo und Menü brechen bei wenig Platz um ---- */
