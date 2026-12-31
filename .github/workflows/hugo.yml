@@ -6,8 +6,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # nicht zur vollen Stunde, da verzögert GitHub Zeitpläne am ehesten
-    - cron: "7,37 * * * *"
+    - cron: "0,30 * * * *"
   workflow_dispatch:
 
 permissions:
