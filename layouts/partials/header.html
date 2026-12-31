@@ -1,8 +1,8 @@
 <header>
     <nav class="nav">
         <div class="logo">
-            <img src="{{ strings.TrimPrefix "/" site.Params.label.icon | relURL }}" alt="" height="{{ site.Params.label.iconHeight }}">
             <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
+                <img src="{{ strings.TrimPrefix "/" site.Params.label.icon | relURL }}" alt="" height="{{ site.Params.label.iconHeight }}">
                 {{- site.Title -}}
             </a>
         </div>
